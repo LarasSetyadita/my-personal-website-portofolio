@@ -1,21 +1,12 @@
 const projects = [
   {
-    title: "MindGarden",
-    role: "Machine Learning Engineer",
+    title: "Simple ETL Pipline",
+    role: "Data Analyst",
     description:
-      "A mobile app that supports users' self-healing with personalized generative-AI responses and calming visuals.",
-    date: "March 2025 – June 2025",
-    image: "/images/Pekan IT - TryHard - Mind Garden - Slide Deck.png",
-    link: "https://github.com/MindGardenApp",
-  },
-  {
-    title: "Foodinary",
-    role: "Project Manager . Machine Learning Engineer",
-    description:
-      "Developed a web-based platform featuring machine learning-based image recognition to identify Indonesian traditional recipes.",
-    date: "February 2025 – June 2025",
-    image: "/images/foodinary.png",
-    link: "https://github.com/foodinary-project",
+      "Built an ETL pipeline to scrape, clean, transform, and store e-commerce product data in CSV, Google Sheets, and PostgreSQL.",
+    date: "May 2025",
+    image: "/public/images/etl-pipline.png",
+    link: "https://github.com/LarasSetyadita/my-personal-website-portofolio.git",
   },
   {
     title: "Sales Demand Revenue Analisis",
@@ -36,6 +27,24 @@ const projects = [
     link: "https://github.com/LarasSetyadita/Bank-Transaction-Data-Clustering-and-Classification.git",
   },
   {
+    title: "MindGarden",
+    role: "Machine Learning Engineer",
+    description:
+      "A mobile app that supports users' self-healing with personalized generative-AI responses and calming visuals.",
+    date: "March 2025 – June 2025",
+    image: "/images/Pekan IT - TryHard - Mind Garden - Slide Deck.png",
+    link: "https://github.com/MindGardenApp",
+  },
+  {
+    title: "Foodinary",
+    role: "Project Manager . Machine Learning Engineer",
+    description:
+      "Developed a web-based platform featuring machine learning-based image recognition to identify Indonesian traditional recipes.",
+    date: "February 2025 – June 2025",
+    image: "/images/foodinary.png",
+    link: "https://github.com/foodinary-project",
+  },
+  {
     title: "Prediksi Resiko Penyakit Mental",
     role: "Machine Learning Engineer . Data Analyst",
     description:
@@ -44,15 +53,7 @@ const projects = [
     image: "/images/prediksi resiko penyakit mental.png",
     link: "https://github.com/LarasSetyadita/Project-Pertama-Machine-Learning-Terapan-Predictive-Analytics.git",
   },
-  {
-    title: "MyPortofolio",
-    role: "Full-stack Engineer",
-    description:
-      "A personal portfolio site built to present my projects, skills, and experience in a clean, responsive layout.",
-    date: "October 2025 – Present",
-    image: "/images/my-portofolio.png",
-    link: "https://github.com/LarasSetyadita/my-personal-website-portofolio.git",
-  },
+
 ];
 
 function Projects() {
