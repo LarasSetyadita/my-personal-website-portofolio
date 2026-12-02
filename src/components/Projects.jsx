@@ -5,7 +5,7 @@ const projects = [
     description:
       "Built an ETL pipeline to scrape, clean, transform, and store e-commerce product data in CSV, Google Sheets, and PostgreSQL.",
     date: "May 2025",
-    image: "/public/images/etl-pipline.png",
+    image: "/images/etl-pipline.png",
     link: "https://github.com/LarasSetyadita/my-personal-website-portofolio.git",
   },
   {
