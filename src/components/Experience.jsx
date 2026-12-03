@@ -1,4 +1,10 @@
 
+import {
+  BriefcaseBusiness,
+  MapPin,
+  CheckCircle2,
+} from "lucide-react";
+
 const experiences = [
   {
     id: 1,
@@ -12,9 +18,9 @@ const experiences = [
     responsibilities: [
       "Collect and scrape customer app reviews from Google Play Store and Apple App Store to compile user feedback data for further analysis.",
       "Develop an automated data transformation workflow using Excel and Power Query to process and consolidate weekly project tracking data, including Plan and Actual progress across activities.",
-      "Integrate transformed Excel data into Power BI to develop interactive dashboards that provide management with insights into project progress, performance metrics, and Plan vs. Actual comparisons."
+      "Integrate transformed Excel data into Power BI to develop interactive dashboards that provide management with insights into project progress, performance metrics, and Plan vs. Actual comparisons.",
     ],
-    tools: ["Python", "PowerBI", "Excel"],
+    tools: ["Python", "Power BI", "Excel", "Power Query"],
   },
   {
     id: 2,
@@ -27,9 +33,8 @@ const experiences = [
       "Supported data analysis and visualization initiatives to improve healthcare data management and provide insights for more effective public service planning and decision-making.",
     responsibilities: [
       "Cleaned and analyzed BPJS PBI (Contribution Assistance Recipient) patient data using PostgreSQL to identify approximately 60,000 active patients from a dataset of over 80,000 records.",
-
     ],
-    tools: ["Microsoft Excel", "Power BI", "Data Visualization"],
+    tools: ["PostgreSQL", "Microsoft Excel", "Power BI", "Data Visualization"],
   },
 ];
 
@@ -37,131 +42,139 @@ function Experience() {
   return (
     <section
       id="experience"
-      className="px-5 py-24 sm:px-8 lg:px-12"
+      className="bg-[#FAF8F3] px-5 py-14 sm:px-8 lg:px-12 lg:py-16"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* HEADER */}
+        <div className="reveal mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <div className="mb-2 flex items-center gap-3">
+              <span className="h-[2px] w-8 rounded-full bg-[#4F6B52]" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#4F6B52]">
+                Where I've Worked
+              </span>
+            </div>
 
-        <div className="reveal mb-16 max-w-2xl">
-          <h2 className="mb-3 font-display text-4xl font-extrabold text-[#243027] sm:text-5xl lg:text-6xl">
-            Experience
-          </h2>
+            <h2 className="font-display text-3xl font-medium text-[#243027] sm:text-4xl lg:text-5xl">
+              Work <span className="italic text-[#6F856B]">Experience.</span>
+            </h2>
+          </div>
 
-          <p className="text-base leading-relaxed text-[#243027]/80 sm:text-lg">
-            My professional journey, where I turn knowledge into
-            practical experience and contribute to meaningful solutions.
+          <p className="max-w-xs text-sm leading-5 text-[#243027]/60 sm:text-right">
+            My professional journey and contributions through data-driven
+            solutions.
           </p>
         </div>
 
-        {/* TIMELINE */}
+        {/* EXPERIENCE CARDS */}
+        <div className="space-y-3">
+          {experiences.map((experience, index) => (
+            <article
+              key={experience.id}
+              className="reveal group relative overflow-hidden rounded-xl border border-[#243027]/10 bg-[#EDF1E7]/60 p-4 transition-all duration-300 hover:border-[#6F856B]/40 hover:bg-[#EDF1E7] hover:shadow-[0_8px_22px_rgba(36,48,39,0.06)] sm:p-5"
+            >
+              {/* DECORATIVE OVAL */}
+              <div className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full border border-[#6F856B]/15 transition-transform duration-500 group-hover:scale-125" />
 
-        <div className="relative">
+              <div className="relative">
 
-          {/* Vertical Line */}
+                {/* CARD TOP */}
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#4F6B52] text-[#FAF8F3]">
+                      <BriefcaseBusiness size={14} />
+                    </span>
 
-          <div className="absolute left-[116px] top-2 bottom-2 w-px bg-[#C2AA71]/70 sm:left-[180px]" />
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4F6B52]">
+                      Experience 0{index + 1}
+                    </span>
+                  </div>
 
-          <div className="space-y-14">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full border border-[#4F6B52]/15 bg-[#FAF8F3] px-3 py-1 text-[10px] font-semibold text-[#4F6B52]">
+                      {experience.type}
+                    </span>
 
-            {experiences.map((experience, index) => (
-              <article
-                key={experience.id}
-                className="reveal relative grid grid-cols-[100px_minmax(0,1fr)] gap-8 sm:grid-cols-[164px_minmax(0,1fr)] sm:gap-10"
-              >
-
-                {/* DATE - CENTER ALIGNED WITH TIMELINE DOT */}
-
-                <div className="relative self-start">
-                  <span className="absolute right-0 top-[11px] -translate-y-1/2
-                    max-w-[100px] text-right
-                    text-[10px] font-bold leading-relaxed text-[#B77E23]
-                    sm:max-w-[164px] sm:text-sm">
-                    {experience.period}
-                  </span>
+                    <span className="rounded-full bg-[#4F6B52]/10 px-3 py-1 text-[10px] font-medium text-[#4F6B52]">
+                      {experience.period}
+                    </span>
+                  </div>
                 </div>
 
-                {/* TIMELINE DOT */}
+                {/* TWO COLUMN CONTENT */}
+                <div className="grid gap-5 lg:grid-cols-[0.5fr_1.5fr] lg:gap-8">
 
-                <div className="absolute left-[110px] top-1 h-3.5 w-3.5 rounded-full border-[3px] border-[#FAF8F3] bg-[#4F6B52] ring-1 ring-[#4F6B52]/40 sm:left-[174px]" />
-
-                {/* EXPERIENCE CONTENT */}
-
-                <div className="min-w-0">
-
-                  {/* TOP INFORMATION */}
-
-                  <div className="max-w-3xl">
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#4F6B52]">
-                      {experience.type}
-                    </p>
-
-                    <h3 className="font-display text-2xl font-bold text-[#243027] transition-colors duration-300 hover:text-[#4F6B52] sm:text-3xl">
+                  {/* LEFT: JOB INFORMATION */}
+                  <div className="lg:border-r lg:border-[#243027]/10 lg:pr-7">
+                    <h3 className="font-display text-xl font-semibold leading-tight text-[#243027] transition-colors group-hover:text-[#4F6B52] sm:text-2xl">
                       {experience.role}
                     </h3>
 
-                    <p className="mt-2 text-base font-semibold text-[#4F6B52] sm:text-lg">
+                    <p className="mt-2 text-base font-semibold leading-5 text-[#4F6B52]">
                       {experience.company}
                     </p>
 
-                    <p className="mt-1 text-sm text-[#243027]/55">
+                    <p className="mt-2 flex items-center gap-1.5 text-xs text-[#243027]/50">
+                      <MapPin size={13} />
                       {experience.location}
                     </p>
+
+                    {/* TOOLS */}
+                    <div className="mt-5">
+                      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6F856B]">
+                        Tools & Technologies
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {experience.tools.map((tool) => (
+                          <span
+                            key={tool}
+                            className="rounded-full border border-[#4F6B52]/15 bg-[#FAF8F3] px-2.5 py-1 text-[10px] font-medium text-[#4F6B52] transition-colors hover:bg-[#4F6B52] hover:text-[#FAF8F3]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
 
-                  {/* DESCRIPTION */}
+                  {/* RIGHT: DESCRIPTION & RESPONSIBILITIES */}
+                  <div>
+                    <div className="mb-4">
+                      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6F856B]">
+                        Overview
+                      </p>
 
-                  <p className="mt-6 max-w-4xl text-sm leading-7 text-[#243027]/75 sm:text-base">
-                    {experience.description}
-                  </p>
+                      <p className="text-sm leading-[1.65] text-[#243027]/70">
+                        {experience.description}
+                      </p>
+                    </div>
 
-                  {/* RESPONSIBILITIES */}
-
-                  {experience.responsibilities.length > 0 && (
-                    <div className="mt-6">
-                      <h4 className="mb-4 font-display text-base font-bold text-[#243027]">
+                    <div>
+                      <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#243027]">
+                        <CheckCircle2 size={14} className="text-[#4F6B52]" />
                         Key Responsibilities
                       </h4>
 
-                      <ul className="max-w-4xl space-y-3">
+                      <ul className="space-y-2">
                         {experience.responsibilities.map((item, i) => (
                           <li
                             key={i}
-                            className="flex items-start gap-3 text-sm leading-relaxed text-[#243027]/75 sm:text-base"
+                            className="flex items-start gap-2.5 text-sm leading-[1.65] text-[#243027]/70"
                           >
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4F6B52]" />
+                            <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#4F6B52]" />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
-                  )}
-
-                  {/* TOOLS */}
-
-                  {experience.tools.length > 0 && (
-                    <div className="mt-7">
-                      <span className="mr-3 text-xs font-bold uppercase tracking-wider text-[#4F6B52]">
-                        Tools:
-                      </span>
-
-                      <span className="text-sm font-medium text-[#243027]/65">
-                        {experience.tools.join(" · ")}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* DIVIDER */}
-
-                  {index !== experiences.length - 1 && (
-                    <div className="mt-12 h-px w-full bg-[#243027]/10" />
-                  )}
+                  </div>
 
                 </div>
-              </article>
-            ))}
-
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
 
       </div>

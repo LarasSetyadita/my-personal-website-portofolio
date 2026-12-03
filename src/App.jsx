@@ -8,6 +8,9 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import useReveal from "./hooks/useReveal";
 import Experience from "./components/Experience";
+import Education from "./components/Education";
+
+import { useEffect } from "react";
 
 function App() {
   useReveal();
@@ -19,6 +22,7 @@ function App() {
       <main>
         <Hero />
         <About />
+        <Education />
         <Experience />
         <Skills />
         <Projects />

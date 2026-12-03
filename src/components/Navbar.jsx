@@ -23,6 +23,13 @@ function Navbar() {
             </a>
 
             <a
+              href="#education"
+              className="nav-link hover:text-[#4F6B52]"
+            >
+              Education
+            </a>
+
+            <a
               href="#experience"
               className="nav-link hover:text-[#4F6B52]"
             >

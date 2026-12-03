@@ -87,3 +87,24 @@ h3,
     will-change: auto;
   }
 }
+
+
+.tools-marquee {
+  animation: tools-scroll 35s linear infinite;
+}
+
+@keyframes tools-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-marquee {
+    animation: none;
+  }
+}
+
